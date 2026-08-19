@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💘 Mini Game Tán Gái</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .game {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #ff4f81;
+        }
+
+        #question {
+            font-size: 20px;
+            margin: 25px 0;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            border: 2px solid #ff9bb5;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            background: #ff4f81;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ff285f;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        #score {
+            color: #ff4f81;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="game">
+    <h1>💘 Tán Gái Challenge</h1>
+
+    <p>Level: <b id="level">1</b></p>
+    <p>Điểm: <b id="score">0</b></p>
+
+    <div id="question"></div>
+
+    <input
+        type="text"
+        id="answer"
+        placeholder="Nhập câu trả lời..."
+    >
+
+    <br>
+
+    <button onclick="checkAnswer()">Trả lời 💬</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+const levels = [
+    {
+        question: "Cô ấy hỏi: 'Bạn thích kiểu người như thế nào?'",
+        answers: ["vui tính", "vui vẻ", "hài hước"],
+        flirt: "Mình thích người vui tính... kiểu như người đang đọc tin nhắn này ấy 😄"
+    },
+
+    {
+        question: "Cô ấy hỏi: 'Bạn có hay nhớ người khác không?'",
+        answers: ["có", "co"],
+        flirt: "Có chứ. Đặc biệt là những người khiến mình đang cười một mình như bạn."
+    },
+
+    {
+        question: "Cô ấy hỏi: 'Nếu được đi chơi một nơi, bạn chọn đâu?'",
+        answers: ["cafe", "cà phê", "quán cafe", "quán cà phê"],
+        flirt: "Mình chọn quán cà phê. Còn nếu bạn đi cùng thì chắc chỗ nào cũng được."
+    },
+
+    {
+        question: "Cô ấy hỏi: 'Bạn thấy mình thế nào?'",
+        answers: ["dễ thương", "de thuong", "đáng yêu", "dang yeu"],
+        flirt: "Dễ thương. Nhưng hình như nói trực tiếp với bạn còn dễ thương hơn."
+    }
+];
+
+let currentLevel = 0;
+let score = 0;
+
+const question = document.getElementById("question");
+const answer = document.getElementById("answer");
+const result = document.getElementById("result");
+
+function showLevel() {
+    question.innerText = levels[currentLevel].question;
+    document.getElementById("level").innerText = currentLevel + 1;
+    answer.value = "";
+    answer.focus();
+}
+
+function checkAnswer() {
+    const userAnswer = answer.value
+        .trim()
+        .toLowerCase();
+
+    const correctAnswers = levels[currentLevel].answers;
+
+    if (correctAnswers.includes(userAnswer)) {
+
+        score++;
+
+        document.getElementById("score").innerText = score;
+
+        result.innerHTML =
+            "✅ Chính xác!<br><br>" +
+            "💬 Câu tán được mở khóa:<br>" +
+            `"${levels[currentLevel].flirt}"`;
+
+        currentLevel++;
+
+        if (currentLevel < levels.length) {
+            setTimeout(() => {
+                result.innerHTML = "";
+                showLevel();
+            }, 2500);
+        } else {
+            setTimeout(() => {
+                question.innerHTML =
+                    "🏆 Bạn đã phá đảo game!";
+                
+                result.innerHTML =
+                    "💘 Tuyệt chiêu cuối:<br><br>" +
+                    `"Mình nghĩ nói chuyện với bạn thú vị hơn cả game này."`;
+                
+                answer.style.display = "none";
+            }, 2500);
+        }
+
+    } else {
+
+        result.innerHTML =
+            "❌ Chưa đúng!<br>" +
+            "💡 Thử một câu trả lời tích cực hơn nhé 😄";
+    }
+}
+
+answer.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        checkAnswer();
+    }
+});
+
+showLevel();
+</script>
+
+</body>
+</html>

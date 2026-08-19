@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>💗 Một câu hỏi dành cho bạn</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 450px;
+            background: white;
+            padding: 35px 25px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            color: #ff4f81;
+            margin-bottom: 25px;
+        }
+
+        .question {
+            font-size: 22px;
+            font-weight: bold;
+            margin: 25px 0;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #ffb6c8;
+            border-radius: 12px;
+            font-size: 17px;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: #ff4f81;
+        }
+
+        button {
+            margin: 10px;
+            padding: 13px 28px;
+            border: none;
+            border-radius: 12px;
+            background: #ff4f81;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: #ff285f;
+        }
+
+        .no-button {
+            background: #999;
+        }
+
+        .no-button:hover {
+            background: #777;
+        }
+
+        .message {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #ff4f81;
+            min-height: 25px;
+        }
+
+        .heart {
+            font-size: 80px;
+            animation: heartbeat 1s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .choices {
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- MÀN HÌNH BẮT ĐẦU -->
+    <div id="startScreen">
+
+        <h1>💗 Một trò chơi nhỏ</h1>
+
+        <p>
+            Có một câu hỏi dành cho bạn...
+        </p>
+
+        <button onclick="startGame()">
+            Bắt đầu 💕
+        </button>
+
+    </div>
+
+
+    <!-- CÂU HỎI TÊN -->
+    <div id="nameScreen" class="hidden">
+
+        <h1>💌 Câu hỏi 1</h1>
+
+        <div class="question">
+            Bạn tên là gì?
+        </div>
+
+        <input
+            type="text"
+            id="nameInput"
+            placeholder="Nhập tên của bạn..."
+        >
+
+        <br>
+
+        <button onclick="checkName()">
+            Xác nhận 💗
+        </button>
+
+        <div id="nameMessage" class="message"></div>
+
+    </div>
+
+
+    <!-- CÂU HỎI CÓ NHỚ KHÔNG -->
+    <div id="rememberScreen" class="hidden">
+
+        <h1>💌 Câu hỏi 2</h1>
+
+        <div class="question">
+            Tôi có nhớ bạn không?
+        </div>
+
+        <div class="choices">
+
+            <button onclick="chooseYes()">
+                Có ❤️
+            </button>
+
+            <button
+                class="no-button"
+                onclick="chooseNo()"
+            >
+                Không 💔
+            </button>
+
+        </div>
+
+        <div
+            id="rememberMessage"
+            class="message"
+        ></div>
+
+    </div>
+
+
+    <!-- MÀN HÌNH CHIẾN THẮNG -->
+    <div id="successScreen" class="hidden">
+
+        <div class="heart">
+            ❤️
+        </div>
+
+        <h1>
+            Chúc mừng!
+        </h1>
+
+        <p style="font-size: 20px;">
+            Bạn đã có được
+            <br>
+            <strong>trái tim tôi</strong> 💗
+        </p>
+
+        <p>
+            Lê Hà Phương Anh ❤️
+        </p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    // =========================
+    // BẮT ĐẦU GAME
+    // =========================
+
+    function startGame() {
+
+        document
+            .getElementById("startScreen")
+            .classList.add("hidden");
+
+        document
+            .getElementById("nameScreen")
+            .classList.remove("hidden");
+
+    }
+
+
+    // =========================
+    // KIỂM TRA TÊN
+    // =========================
+
+    function checkName() {
+
+        const name =
+            document
+                .getElementById("nameInput")
+                .value
+                .trim();
+
+        const message =
+            document.getElementById("nameMessage");
+
+
+        if (name === "Lê Hà Phương Anh") {
+
+            message.innerHTML =
+                "✅ Chính xác!";
+
+            setTimeout(function () {
+
+                document
+                    .getElementById("nameScreen")
+                    .classList.add("hidden");
+
+                document
+                    .getElementById("rememberScreen")
+                    .classList.remove("hidden");
+
+            }, 800);
+
+        } else {
+
+            message.innerHTML =
+                "❌ Không đúng rồi, thử lại nhé 😄";
+
+        }
+
+    }
+
+
+    // =========================
+    // CHỌN CÓ
+    // =========================
+
+    function chooseYes() {
+
+        document
+            .getElementById("rememberScreen")
+            .classList.add("hidden");
+
+        document
+            .getElementById("successScreen")
+            .classList.remove("hidden");
+
+    }
+
+
+    // =========================
+    // CHỌN KHÔNG
+    // =========================
+
+    let noCount = 0;
+
+    const noMessages = [
+
+        "Sai rồi 😭",
+
+        "Lại đi 🥺",
+
+        "Nàoooo 😭",
+
+        "Không đúngg 😤"
+
+    ];
+
+
+    function chooseNo() {
+
+        const message =
+            document.getElementById("rememberMessage");
+
+
+        message.innerHTML =
+            noMessages[noCount];
+
+
+        noCount++;
+
+        if (noCount >= noMessages.length) {
+            noCount = 0;
+        }
+
+    }
+
+
+    // =========================
+    // ENTER ĐỂ XÁC NHẬN TÊN
+    // =========================
+
+    document
+        .getElementById("nameInput")
+        .addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+
+                checkName();
+
+            }
+
+        });
+
+</script>
+
+</body>
+</html>
